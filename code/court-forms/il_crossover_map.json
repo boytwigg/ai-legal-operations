@@ -1,0 +1,114 @@
+{
+  "_description": "Maps IL attorney court form fields to client intake form fields. When generating attorney PDFs, these fields are auto-populated from intake forms linked to the same Case.",
+  "il_joint_dissolution": {
+    "_source_tables": ["domestic_intake"],
+    "intake_table_id": "tbl_REDACTED_17",
+    "case_link_field": "Domestic Intake",
+    "fields": {
+      "Petitioner Age": {"from": "domestic_intake", "field": "Client DOB", "transform": "age_from_dob"},
+      "Petitioner Occupation": {"from": "domestic_intake", "field": "Client Job Title"},
+      "Petitioner Address": {"from": "domestic_intake", "field": "Client Address"},
+      "Petitioner City": {"from": "domestic_intake", "field": "Client City"},
+      "Petitioner State": {"from": "domestic_intake", "field": "Client State"},
+      "Petitioner IL Resident": {"from": "domestic_intake", "field": "Client State", "transform": "state_is_il"},
+      "Respondent Age": {"from": "domestic_intake", "field": "Other Parent DOB", "transform": "age_from_dob"},
+      "Respondent Occupation": {"from": "domestic_intake", "field": "Other Parent Job Title"},
+      "Respondent Address": {"from": "domestic_intake", "field": "Other Parent Address"},
+      "Respondent City": {"from": "domestic_intake", "field": "Other Parent City"},
+      "Respondent State": {"from": "domestic_intake", "field": "Other Parent State"},
+      "Respondent IL Resident": {"from": "domestic_intake", "field": "Other Parent State", "transform": "state_is_il"},
+      "Marriage Date": {"from": "domestic_intake", "field": "Date of Marriage", "transform": "date_to_text"},
+      "Marriage County": {"from": "domestic_intake", "field": "Place of Marriage", "transform": "extract_county"},
+      "Marriage State": {"from": "domestic_intake", "field": "Place of Marriage", "transform": "extract_state"},
+      "Separation Day": {"from": "domestic_intake", "field": "Date of Separation", "transform": "extract_day"},
+      "Separation Year": {"from": "domestic_intake", "field": "Date of Separation", "transform": "extract_year"},
+      "Petitioner Gross Annual Income": {"from": "domestic_intake", "field": "Client Gross Salary", "transform": "to_currency"},
+      "Respondent Gross Annual Income": {"from": "domestic_intake", "field": "Other Parent Gross Salary", "transform": "to_currency"},
+      "Wife Current Name": {"from": "domestic_intake", "field": "Client Full Name", "condition": "if_client_is_wife"},
+      "Wife Former Maiden Name": {"from": "domestic_intake", "field": "Name to Restore"},
+      "Marital Assets": {"from": "domestic_intake", "fields": ["Real Property", "Financial Accounts", "Vehicles", "Other Assets"], "transform": "combine_assets"},
+      "Marital Debts": {"from": "domestic_intake", "field": "Debts"}
+    }
+  },
+  "il_cert_dissolution": {
+    "_source_tables": ["domestic_intake"],
+    "intake_table_id": "tbl_REDACTED_17",
+    "case_link_field": "Domestic Intake",
+    "fields": {
+      "Party A Education Elem Secondary": {"from": "domestic_intake", "field": "Client Highest Grade"},
+      "Party B Education Elem Secondary": {"from": "domestic_intake", "field": "Other Parent Highest Grade"},
+      "Party A Number This Marriage": {"from": "domestic_intake", "field": "Client Times Married"},
+      "Party B Number This Marriage": {"from": "domestic_intake", "field": "Other Parent Times Married"},
+      "Number Children This Marriage": {"from": "domestic_intake", "field": "Children Details", "transform": "count_children"},
+      "Children Under 18 Household": {"from": "domestic_intake", "field": "Children Details", "transform": "count_children_under_18"}
+    }
+  },
+  "il_child_support": {
+    "_source_tables": ["child_support_intake"],
+    "intake_table_id": "tbl_REDACTED_18",
+    "case_link_field": "Child Support Intake",
+    "fields": {
+      "Obligee Residential Address": {"from": "child_support_intake", "fields": ["Client Address", "Client City", "Client State", "Client Zip"], "transform": "combine_address"},
+      "Obligee Email": {"from": "child_support_intake", "field": "Client Email"},
+      "Obligee Home Phone": {"from": "child_support_intake", "field": "Client Phone"},
+      "Obligee Employer Name": {"from": "child_support_intake", "field": "Client Employer Details", "transform": "extract_employer_name"},
+      "Obligee Employer Address": {"from": "child_support_intake", "field": "Client Employer Details", "transform": "extract_employer_address"},
+      "Obligee Military Service": {"from": "child_support_intake", "field": "Either Party Military", "transform": "yes_to_bool"},
+      "Obligor Residential Address": {"from": "child_support_intake", "field": "Other Parent Address"},
+      "Obligor Email": {"from": "child_support_intake", "field": "Other Parent Email"},
+      "Obligor Home Phone": {"from": "child_support_intake", "field": "Other Parent Phone"},
+      "Obligor Work Phone": {"from": "child_support_intake", "field": "Other Parent Work Phone"},
+      "Obligor Employer Name": {"from": "child_support_intake", "field": "Other Parent Employer Details", "transform": "extract_employer_name"},
+      "Obligor Employer Address": {"from": "child_support_intake", "field": "Other Parent Employer Details", "transform": "extract_employer_address"},
+      "Obligor Military Service": {"from": "child_support_intake", "field": "Either Party Military", "transform": "yes_to_bool"}
+    }
+  },
+  "il_cert_adoption": {
+    "_source_tables": ["adult_adoption_intake"],
+    "intake_table_id": "tbl_REDACTED_19",
+    "case_link_field": "Adult Adoption Intake",
+    "fields": {
+      "Adoptee New First Name": {"from": "adult_adoption_intake", "field": "Adoptee New Name", "transform": "extract_first_name"},
+      "Adoptee New Middle Name": {"from": "adult_adoption_intake", "field": "Adoptee New Name", "transform": "extract_middle_name"},
+      "Adoptee New Last Name": {"from": "adult_adoption_intake", "field": "Adoptee New Name", "transform": "extract_last_name"},
+      "Parent 1 Married": {"from": "adult_adoption_intake", "field": "Client Is Married", "transform": "yes_to_bool"},
+      "Adoptive Parents Street": {"from": "adult_adoption_intake", "field": "Client Street Address"},
+      "Adoptive Parents City": {"from": "adult_adoption_intake", "field": "Client City"},
+      "Adoptive Parents State": {"from": "adult_adoption_intake", "field": "Client State"},
+      "Adoptive Parents ZIP": {"from": "adult_adoption_intake", "field": "Client Zip"},
+      "Adoptive Parents Phone": {"from": "adult_adoption_intake", "field": "Client Phone"},
+      "New Birth Certificate": {"from": "adult_adoption_intake", "field": "Adoptee Name Change After Adoption", "transform": "yes_no_select"}
+    }
+  },
+  "il_invalidity": {
+    "_source_tables": ["domestic_intake"],
+    "intake_table_id": "tbl_REDACTED_17",
+    "case_link_field": "Domestic Intake",
+    "fields": {
+      "Residence County": {"from": "domestic_intake", "field": "Client County"},
+      "Residence City": {"from": "domestic_intake", "field": "Client City"},
+      "Marriage City": {"from": "domestic_intake", "field": "Place of Marriage", "transform": "extract_city"},
+      "Marriage County": {"from": "domestic_intake", "field": "Place of Marriage", "transform": "extract_county"},
+      "Marriage Date": {"from": "domestic_intake", "field": "Date of Marriage"},
+      "Separation Date": {"from": "domestic_intake", "field": "Date of Separation", "transform": "date_to_text"}
+    }
+  },
+  "il_non_parent_visitation": {
+    "_source_tables": ["minor_guardianship_intake"],
+    "intake_table_id": "tbl_REDACTED_20",
+    "case_link_field": "Minor Guardianship Intake",
+    "fields": {
+      "Children Names DOBs": {"from": "minor_guardianship_intake", "fields": ["Minor Full Name", "Minor DOB"], "transform": "format_child_entry"},
+      "Children Residence County": {"from": "minor_guardianship_intake", "field": "Minor County"},
+      "Petitioner City State ZIP": {"from": "minor_guardianship_intake", "fields": ["Petitioner City", "Petitioner State", "Petitioner Zip"], "transform": "combine_city_state_zip"},
+      "Petitioner Phone": {"from": "minor_guardianship_intake", "field": "Petitioner Phone"},
+      "Petitioner Email": {"from": "minor_guardianship_intake", "field": "Petitioner Email"},
+      "Prior Court Case Exists": {"from": "minor_guardianship_intake", "field": "Minor Has Other Court Matter", "transform": "yes_to_bool"},
+      "Prior Case Details 1": {"from": "minor_guardianship_intake", "field": "Minor Court Matter Details"}
+    }
+  },
+  "il_cert_service": {
+    "_source_tables": ["contacts"],
+    "note": "Certificate of Service pulls all data from Contacts table only. No intake crossover needed."
+  }
+}

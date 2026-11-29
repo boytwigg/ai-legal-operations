@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: court-forms-generator
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120
+    envVars:
+      - key: AIRTABLE_API_KEY
+        sync: false
+      - key: API_SECRET
+        sync: false
+      - key: RENDER_EXTERNAL_URL
+        sync: false
+      - key: AIRTABLE_BASE_ID
+        value: app_REDACTED_01
+      - key: PYTHON_VERSION
+        value: "3.12.0"

@@ -1,0 +1,63 @@
+{
+  "_description": "Maps attorney form fields to client form fields. When generating attorney PDFs, these fields are auto-populated from client-submitted forms linked to the same Case.",
+  
+  "dissolution_judgment": {
+    "_source_tables": ["dissolution_intake", "parenting_plan", "income_expenses", "property_statement"],
+    "fields": {
+      "Marriage Date": {"from": "dissolution_intake", "field": "Date of Marriage", "transform": "date_to_text"},
+      "Marriage Location": {"from": "dissolution_intake", "field": "Place of Marriage"},
+      "Separation Date": {"from": "dissolution_intake", "field": "Date of Separation", "transform": "date_to_text"},
+      "Children Names and Ages": {"from": "dissolution_intake", "field": "Children Details"},
+      "Has Unemancipated Children": {"from": "dissolution_intake", "field": "Children Involved?"},
+      "No Unemancipated Children": {"from": "dissolution_intake", "field": "Children Involved?", "transform": "invert_checkbox"},
+      "Name Change Restored": {"from": "dissolution_intake", "field": "Name Restoration Requested"},
+      "Maiden Former Name": {"from": "dissolution_intake", "field": "Wife's Maiden Name"},
+      "New Full Name": {"from": "dissolution_intake", "field": "Name to Restore"},
+      
+      "Number of Children": {"from": "parenting_plan", "field": "Number of Children", "transform": "number_to_text"},
+      "Certificate - Number of Children Under 18": {"from": "parenting_plan", "field": "Number of Children"},
+      "Part A Exhibit Number": {"from": "parenting_plan", "field": "Exhibit Number"},
+      
+      "Maint to Pet Amount": {"from": "income_expenses", "field": "Maintenance Alimony", "condition": "if_client_is_petitioner"},
+      "Maint to Resp Amount": {"from": "income_expenses", "field": "Maintenance Alimony", "condition": "if_client_is_respondent"},
+
+      "Certificate - Petitioner DOB": {"from": "dissolution_intake", "field": "Client DOB", "condition": "if_client_is_petitioner", "alt_field": "Opposing Party DOB"},
+      "Certificate - Respondent DOB": {"from": "dissolution_intake", "field": "Opposing Party DOB", "condition": "if_client_is_petitioner", "alt_field": "Client DOB"},
+      "Certificate - Petitioner Birthplace": {"from": "dissolution_intake", "field": "Client Place of Birth", "condition": "if_client_is_petitioner", "alt_field": "Opposing Party Place of Birth"},
+      "Certificate - Respondent Birthplace": {"from": "dissolution_intake", "field": "Opposing Party Place of Birth", "condition": "if_client_is_petitioner", "alt_field": "Client Place of Birth"},
+      "Petitioner SSN Last 4": {"from": "dissolution_intake", "field": "Client SSN (Last 4)", "condition": "if_client_is_petitioner", "alt_field": "Opposing Party SSN (Last 4)"},
+      "Respondent SSN Last 4": {"from": "dissolution_intake", "field": "Opposing Party SSN (Last 4)", "condition": "if_client_is_petitioner", "alt_field": "Client SSN (Last 4)"},
+
+      "Petitioner First": {"from": "dissolution_intake", "field": "Client Name", "condition": "if_client_is_petitioner", "transform": "first_name"},
+      "Petitioner Last": {"from": "dissolution_intake", "field": "Client Name", "condition": "if_client_is_petitioner", "transform": "last_name"},
+      "Respondent First": {"from": "dissolution_intake", "field": "Opposing Party Name", "condition": "if_client_is_petitioner", "transform": "first_name"},
+      "Respondent Last": {"from": "dissolution_intake", "field": "Opposing Party Name", "condition": "if_client_is_petitioner", "transform": "last_name"}
+    }
+  },
+  
+  "income_withholding": {
+    "_source_tables": ["income_expenses", "parenting_plan", "dissolution_intake"],
+    "fields": {
+      "Obligor Name": {"from": "dissolution_intake", "field": "Client Name", "note": "Obligor is typically the non-custodial parent paying support"},
+      "Obligor DOB": {"from": "dissolution_intake", "field": "Client DOB"},
+      "Obligor SSN": {"from": "dissolution_intake", "field": "Client SSN (Last 4)", "transform": "ssn_prefix"},
+      "Obligee Name": {"from": "dissolution_intake", "field": "Opposing Party Name"},
+      "Obligee DOB": {"from": "dissolution_intake", "field": "Opposing Party DOB"},
+      "Obligee SSN": {"from": "dissolution_intake", "field": "Opposing Party SSN (Last 4)", "transform": "ssn_prefix"},
+      
+      "Current Support Amount": {"from": "parenting_plan", "field": "Support Amount - 1 Child", "note": "Use field matching number of children"},
+      "Child 1 Name": {"from": "parenting_plan", "field": "Child 1 Name"},
+      "Child 2 Name": {"from": "parenting_plan", "field": "Child 2 Name"},
+      "Child 3 Name": {"from": "parenting_plan", "field": "Child 3 Name"},
+      "Child 4 Name": {"from": "parenting_plan", "field": "Child 4 Name"},
+      
+      "Spousal Support Current": {"from": "income_expenses", "field": "Maintenance Alimony"}
+    }
+  },
+  
+  "doc_exchange": {
+    "_source_tables": [],
+    "_note": "Doc Exchange is a checklist - no direct field crossover from client forms. Party names come from linked Case/Contact.",
+    "fields": {}
+  }
+}

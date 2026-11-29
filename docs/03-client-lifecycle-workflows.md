@@ -157,7 +157,7 @@ sequenceDiagram
 
 - At retention, the client gets a general intake form link.
 - When the general intake is submitted, a native automation enriches the contact, creates or updates the case, and sends matter-specific intake forms using prefilled form URLs (for example, divorce gets dissolution intake, income and expenses, property statement, and parenting plan).
-- State routing: State 1 and State 2 matters get different form sets, driven by a state field on the case.
+- State routing: State A and State B matters get different form sets, driven by a state field on the case.
 - Open design items handed to the attorney: fee agreement variables and e-signature platform, and a written exception process for clients who pay cash and sign in person (receipt, payment record, scan to Drive and Airtable).
 
 ---
@@ -182,7 +182,7 @@ flowchart TD
 
 **Key idea: crossover cascade.** The client already typed their income, marriage date, and children's names into an intake form. The attorney-prepared court form pulls those values automatically, but only into fields the attorney has left empty. Attorney edits always win.
 
-**Scale:** 20 templates (13 State 1, 7 State 2), about 4,800 fillable fields across the full form library, 101 crossover mappings.
+**Scale:** 20 templates (13 State A, 7 State B), about 4,800 fillable fields across the full form library, 101 crossover mappings.
 
 **Human decision:** the attorney reviews every generated PDF and files it. Nothing is filed automatically.
 

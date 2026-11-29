@@ -34,8 +34,8 @@ The agent can create records, send two approved templates, and generate PDFs. Le
 **10. One workflow, one place, at any moment.**
 Never run the old and new version of a workflow at the same time. Cut over in the same sitting, watch for a week, then archive.
 
-**11. The client keeps what she paid for.**
-All accounts in her name. Documentation she can follow without me. If the engagement ends, nothing stops working and nothing is held hostage.
+**11. The attorney keeps what the practice paid for.**
+All accounts in the attorney's name. Documentation the attorney can follow without me. If the engagement ends, nothing stops working and nothing is held hostage.
 
 **12. Report like the reader is busy.**
 Outcome first, in plain language. Evidence second. What broke, including what I broke, and how it was closed. What's still open.

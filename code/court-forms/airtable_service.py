@@ -1,6 +1,6 @@
 """
 Airtable Service — Fetches records, resolves links, applies crossover cascade.
-Handles all data orchestration for both State 1 and State 2 court forms.
+Handles all data orchestration for both State A and State B court forms.
 """
 
 import requests
@@ -20,40 +20,40 @@ CONTACTS_TABLE = "tbl_REDACTED_02"
 
 # Form table IDs and their link field configurations
 FORM_TABLES = {
-    # State 1 forms
+    # State A forms
     "property":       {"table_id": "tbl_REDACTED_03", "case_field": "Case", "contacts": {"contact": "Contact"}, "attachment_fields": ["Generated PDF"], "is_client_form": True},
     "parenting":      {"table_id": "tbl_REDACTED_04", "case_field": "Case", "contacts": {"contact": "Mother Contact", "respondent": "Father Contact"}, "attachment_fields": ["Generated PDF - Part A", "Generated PDF - Part B"], "is_client_form": True},
     "dissolution":    {"table_id": "tbl_REDACTED_05", "case_field": "Case", "contacts": {"contact": "Petitioner Contact", "respondent": "Respondent Contact"}, "attachment_fields": ["Generated PDF - Judgment", "Generated PDF - Certificate", "Generated PDF - Affidavit"], "is_client_form": False},
     "income_wh":      {"table_id": "tbl_REDACTED_06", "case_field": "Case", "contacts": {"contact": "Petitioner Contact", "respondent": "Respondent Contact"}, "attachment_fields": ["Generated PDF"], "is_client_form": False},
     "doc_exchange":   {"table_id": "tbl_REDACTED_07", "case_field": "Case", "contacts": {"contact": "Contact"}, "attachment_fields": ["Generated PDF"], "is_client_form": False},
     "income_expenses":{"table_id": "tbl_REDACTED_08", "case_field": "Case", "contacts": {"contact": "Contact"}, "attachment_fields": ["Generated PDF"], "is_client_form": True},
-    # State 2 forms
-    "state2_joint_dissolution":   {"table_id": "tbl_REDACTED_09", "case_field": "Case", "contacts": {"contact": "Petitioner", "respondent": "Respondent"}, "attachment_fields": ["Generated PDF"]},
-    "state2_child_support":       {"table_id": "tbl_REDACTED_10", "case_field": "Case", "contacts": {"contact": "Obligor", "respondent": "Obligee"}, "attachment_fields": ["Generated PDF"]},
-    "state2_cert_dissolution":    {"table_id": "tbl_REDACTED_11", "case_field": "Case", "contacts": {"contact": "Party A", "respondent": "Party B"}, "attachment_fields": ["Generated PDF"]},
-    "state2_cert_adoption":       {"table_id": "tbl_REDACTED_12", "case_field": "Case", "contacts": {"contact": "Adoptee", "respondent": "Adoptive Parent 1"}, "attachment_fields": ["Generated PDF"]},
-    "state2_cert_service":        {"table_id": "tbl_REDACTED_13", "case_field": "Case", "contacts": {"contact": "Sender"}, "attachment_fields": ["Generated PDF"]},
-    "state2_invalidity":          {"table_id": "tbl_REDACTED_14", "case_field": "Case", "contacts": {"contact": "Petitioner", "respondent": "Respondent"}, "attachment_fields": ["Generated PDF"]},
-    "state2_nonparent_visitation": {"table_id": "tbl_REDACTED_15", "case_field": "Case", "contacts": {"contact": "Petitioner", "respondent": "Respondent"}, "attachment_fields": ["Generated PDF"]},
+    # State B forms
+    "state_b_joint_dissolution":   {"table_id": "tbl_REDACTED_09", "case_field": "Case", "contacts": {"contact": "Petitioner", "respondent": "Respondent"}, "attachment_fields": ["Generated PDF"]},
+    "state_b_child_support":       {"table_id": "tbl_REDACTED_10", "case_field": "Case", "contacts": {"contact": "Obligor", "respondent": "Obligee"}, "attachment_fields": ["Generated PDF"]},
+    "state_b_cert_dissolution":    {"table_id": "tbl_REDACTED_11", "case_field": "Case", "contacts": {"contact": "Party A", "respondent": "Party B"}, "attachment_fields": ["Generated PDF"]},
+    "state_b_cert_adoption":       {"table_id": "tbl_REDACTED_12", "case_field": "Case", "contacts": {"contact": "Adoptee", "respondent": "Adoptive Parent 1"}, "attachment_fields": ["Generated PDF"]},
+    "state_b_cert_service":        {"table_id": "tbl_REDACTED_13", "case_field": "Case", "contacts": {"contact": "Sender"}, "attachment_fields": ["Generated PDF"]},
+    "state_b_invalidity":          {"table_id": "tbl_REDACTED_14", "case_field": "Case", "contacts": {"contact": "Petitioner", "respondent": "Respondent"}, "attachment_fields": ["Generated PDF"]},
+    "state_b_nonparent_visitation": {"table_id": "tbl_REDACTED_15", "case_field": "Case", "contacts": {"contact": "Petitioner", "respondent": "Respondent"}, "attachment_fields": ["Generated PDF"]},
 }
 
-# State 1 Client form tables (for crossover data cascade)
-STATE1_CLIENT_TABLES = {
+# State A Client form tables (for crossover data cascade)
+STATE_A_CLIENT_TABLES = {
     "dissolution_intake": {"table_id": "tbl_REDACTED_16", "case_link_field": "Linked Case"},
     "income_expenses":    {"table_id": "tbl_REDACTED_08", "case_link_field": "Case"},
     "property_statement": {"table_id": "tbl_REDACTED_03", "case_link_field": "Case"},
     "parenting_plan":     {"table_id": "tbl_REDACTED_04", "case_link_field": "Case"},
 }
 
-# State 2 intake table mapping (which intake table feeds which court form)
-STATE2_INTAKE_MAP = {
-    "state2_joint_dissolution":   {"intake_table_id": "tbl_REDACTED_17", "case_link_on_case": "Domestic Intake"},
-    "state2_cert_dissolution":    {"intake_table_id": "tbl_REDACTED_17", "case_link_on_case": "Domestic Intake"},
-    "state2_invalidity":          {"intake_table_id": "tbl_REDACTED_17", "case_link_on_case": "Domestic Intake"},
-    "state2_child_support":       {"intake_table_id": "tbl_REDACTED_18", "case_link_on_case": "Child Support Intake"},
-    "state2_cert_adoption":       {"intake_table_id": "tbl_REDACTED_19", "case_link_on_case": "Adult Adoption Intake"},
-    "state2_nonparent_visitation": {"intake_table_id": "tbl_REDACTED_20", "case_link_on_case": "Minor Guardianship Intake"},
-    # state2_cert_service uses Contacts only, no intake table
+# State B intake table mapping (which intake table feeds which court form)
+STATE_B_INTAKE_MAP = {
+    "state_b_joint_dissolution":   {"intake_table_id": "tbl_REDACTED_17", "case_link_on_case": "Domestic Intake"},
+    "state_b_cert_dissolution":    {"intake_table_id": "tbl_REDACTED_17", "case_link_on_case": "Domestic Intake"},
+    "state_b_invalidity":          {"intake_table_id": "tbl_REDACTED_17", "case_link_on_case": "Domestic Intake"},
+    "state_b_child_support":       {"intake_table_id": "tbl_REDACTED_18", "case_link_on_case": "Child Support Intake"},
+    "state_b_cert_adoption":       {"intake_table_id": "tbl_REDACTED_19", "case_link_on_case": "Adult Adoption Intake"},
+    "state_b_nonparent_visitation": {"intake_table_id": "tbl_REDACTED_20", "case_link_on_case": "Minor Guardianship Intake"},
+    # state_b_cert_service uses Contacts only, no intake table
 }
 
 
@@ -110,14 +110,14 @@ class AirtableService:
         1. The form record itself
         2. Linked Case record
         3. Linked Contact records
-        4. Crossover data (client forms for State 1 attorney forms, intake for State 2)
+        4. Crossover data (client forms for State A attorney forms, intake for State B)
         Returns structured data ready for the auto-fill scripts.
         """
         config = FORM_TABLES.get(table_key)
         if not config:
             raise ValueError(f"Unknown table_key: {table_key}")
 
-        is_state2 = table_key.startswith("state2_")
+        is_state_b = table_key.startswith("state_b_")
 
         # Step 1: Fetch form record
         logger.info(f"Fetching form record: {config['table_id']}/{record_id}")
@@ -152,33 +152,33 @@ class AirtableService:
                 logger.info(f"Fetching respondent contact: {resp_id}")
                 resp_data = self.fetch_record(CONTACTS_TABLE, resp_id)
 
-        # Fetch additional contacts for specific State 2 forms
+        # Fetch additional contacts for specific State B forms
         extra_contacts = {}
-        if table_key == "state2_child_support":
+        if table_key == "state_b_child_support":
             for child_n in range(1, 6):
                 child_field = f"Child {child_n}"
                 child_id = self.get_first_linked_id(record_fields, child_field)
                 if child_id:
                     extra_contacts[f"child_{child_n}"] = self.fetch_record(CONTACTS_TABLE, child_id)
-        elif table_key == "state2_cert_adoption":
+        elif table_key == "state_b_cert_adoption":
             p2_id = self.get_first_linked_id(record_fields, "Adoptive Parent 2")
             if p2_id:
                 extra_contacts["parent_2"] = self.fetch_record(CONTACTS_TABLE, p2_id)
 
         # Step 4: Crossover data
-        if is_state2:
-            # State 2 crossover: fetch intake records
-            self._apply_state2_crossover(table_key, record_fields, case_data, case_id)
+        if is_state_b:
+            # State B crossover: fetch intake records
+            self._apply_state_b_crossover(table_key, record_fields, case_data, case_id)
         elif not config.get("is_client_form", True):
-            # State 1 attorney form: fetch client form data for cascade
-            self._apply_state1_crossover(table_key, record_fields, case_id)
+            # State A attorney form: fetch client form data for cascade
+            self._apply_state_a_crossover(table_key, record_fields, case_id)
 
         # Build party names for case_data
         self._set_party_names(table_key, case_data, contact_data, resp_data)
 
         # Build return data
-        if is_state2:
-            flat_data = self._build_state2_flat_data(
+        if is_state_b:
+            flat_data = self._build_state_b_flat_data(
                 table_key, record_fields, case_data, contact_data, resp_data, extra_contacts
             )
             return {
@@ -191,7 +191,7 @@ class AirtableService:
                 "table_config": config,
             }
         else:
-            # Clean record fields for State 1 script (remove attachments, link arrays)
+            # Clean record fields for State A script (remove attachments, link arrays)
             clean_record = self._clean_fields(record_fields)
             return {
                 "record": clean_record,
@@ -203,12 +203,12 @@ class AirtableService:
             }
 
     # ============================================================
-    # State 1 CROSSOVER CASCADE
+    # State A CROSSOVER CASCADE
     # ============================================================
 
-    def _apply_state1_crossover(self, table_key, record_fields, case_id):
+    def _apply_state_a_crossover(self, table_key, record_fields, case_id):
         """
-        For State 1 attorney forms (dissolution, income_wh, doc_exchange):
+        For State A attorney forms (dissolution, income_wh, doc_exchange):
         Fetch client form records linked to the same Case and merge crossover fields.
         Only fills EMPTY fields in the attorney record.
         """
@@ -216,7 +216,7 @@ class AirtableService:
             return
 
         client_data = {}
-        for client_key, client_config in STATE1_CLIENT_TABLES.items():
+        for client_key, client_config in STATE_A_CLIENT_TABLES.items():
             formula = f'FIND("{case_id}", ARRAYJOIN({{{client_config["case_link_field"]}}}))' 
             result = self.search_records(client_config["table_id"], formula)
             if result:
@@ -227,11 +227,11 @@ class AirtableService:
             logger.info("No client form data found for crossover")
             return
 
-        # Apply State 1 crossover mappings
-        self._apply_state1_crossover_mappings(table_key, record_fields, client_data)
+        # Apply State A crossover mappings
+        self._apply_state_a_crossover_mappings(table_key, record_fields, client_data)
 
-    def _apply_state1_crossover_mappings(self, table_key, record, client_data):
-        """Apply State 1 crossover field mappings from client forms to attorney forms."""
+    def _apply_state_a_crossover_mappings(self, table_key, record, client_data):
+        """Apply State A crossover field mappings from client forms to attorney forms."""
         di = client_data.get("dissolution_intake", {})
         pp = client_data.get("parenting_plan", {})
         ie = client_data.get("income_expenses", {})
@@ -321,15 +321,15 @@ class AirtableService:
             set_if_empty("Spousal Support Current", ie.get("Maintenance Alimony"))
 
     # ============================================================
-    # State 2 CROSSOVER CASCADE
+    # State B CROSSOVER CASCADE
     # ============================================================
 
-    def _apply_state2_crossover(self, table_key, record_fields, case_data, case_id):
+    def _apply_state_b_crossover(self, table_key, record_fields, case_data, case_id):
         """
-        For State 2 court forms: fetch intake data and apply crossover mappings.
-        Uses state2_crossover_map.json for field mappings.
+        For State B court forms: fetch intake data and apply crossover mappings.
+        Uses state_b_crossover_map.json for field mappings.
         """
-        intake_config = STATE2_INTAKE_MAP.get(table_key)
+        intake_config = STATE_B_INTAKE_MAP.get(table_key)
         if not intake_config:
             return  # No intake mapping (e.g., cert_service)
 
@@ -341,7 +341,7 @@ class AirtableService:
         if case_link_field and case_data:
             intake_id = self.get_first_linked_id(case_data, case_link_field)
             if intake_id:
-                logger.info(f"Fetching State 2 intake via case link: {intake_id}")
+                logger.info(f"Fetching State B intake via case link: {intake_id}")
                 intake_fields = self.fetch_record(intake_config["intake_table_id"], intake_id)
 
         # Method 2: Search by case ID
@@ -349,16 +349,16 @@ class AirtableService:
             formula = f'FIND("{case_id}", ARRAYJOIN({{Case}}))'
             intake_fields = self.search_records(intake_config["intake_table_id"], formula)
             if intake_fields:
-                logger.info("Found State 2 intake via search")
+                logger.info("Found State B intake via search")
 
         if not intake_fields:
             logger.info(f"No intake data found for {table_key}")
             return
 
         # Load crossover mappings
-        crossover_map = self._load_state2_crossover_map()
-        state2_form_key = table_key.replace("state2_", "")
-        form_mappings = crossover_map.get(state2_form_key, {}).get("fields", {})
+        crossover_map = self._load_state_b_crossover_map()
+        state_b_form_key = table_key.replace("state_b_", "")
+        form_mappings = crossover_map.get(state_b_form_key, {}).get("fields", {})
 
         # Apply mappings
         for target_field, mapping in form_mappings.items():
@@ -381,8 +381,8 @@ class AirtableService:
             # Apply transforms
             if transform == "age_from_dob":
                 value = self._age_from_dob(value)
-            elif transform == "state_is_state2":
-                value = str(value).upper() in ("STATE 2", "STATE2")
+            elif transform == "state_is_state_b":
+                value = str(value).upper() in ("STATE B", "STATE_B")
             elif transform == "date_to_text":
                 value = self._format_date(value)
             elif transform == "extract_county":
@@ -402,24 +402,24 @@ class AirtableService:
             if value is not None and value != "":
                 record_fields[target_field] = value
 
-    def _load_state2_crossover_map(self):
-        """Load State 2 crossover mappings from JSON file."""
-        map_path = os.path.join(os.path.dirname(__file__), "state2_crossover_map.json")
+    def _load_state_b_crossover_map(self):
+        """Load State B crossover mappings from JSON file."""
+        map_path = os.path.join(os.path.dirname(__file__), "state_b_crossover_map.json")
         try:
             with open(map_path) as f:
                 data = json.load(f)
             # Remove description key
             return {k: v for k, v in data.items() if not k.startswith("_")}
         except Exception as e:
-            logger.error(f"Failed to load State 2 crossover map: {e}")
+            logger.error(f"Failed to load State B crossover map: {e}")
             return {}
 
     # ============================================================
-    # BUILD State 2 FLAT DATA
+    # BUILD State B FLAT DATA
     # ============================================================
 
-    def _build_state2_flat_data(self, table_key, record_fields, case_data, contact_data, resp_data, extra_contacts):
-        """Build flat data dict for State 2 auto-fill script."""
+    def _build_state_b_flat_data(self, table_key, record_fields, case_data, contact_data, resp_data, extra_contacts):
+        """Build flat data dict for State B auto-fill script."""
         flat = {}
 
         # All record fields
@@ -432,28 +432,28 @@ class AirtableService:
         # Contact data based on form type
         if contact_data:
             c = contact_data
-            if table_key in ("state2_joint_dissolution", "state2_invalidity", "state2_nonparent_visitation"):
+            if table_key in ("state_b_joint_dissolution", "state_b_invalidity", "state_b_nonparent_visitation"):
                 flat["petitioner_name"] = c.get("Contact Name", "")
                 flat["petitioner_first_name"] = c.get("First Name", "")
                 flat["petitioner_last_name"] = c.get("Last Name", "")
                 flat["petitioner_email"] = c.get("Email", "")
                 flat["petitioner_phone"] = c.get("Phone Number", "")
-            elif table_key == "state2_child_support":
+            elif table_key == "state_b_child_support":
                 flat["obligor_name"] = c.get("Contact Name", "")
                 flat["obligor_first_name"] = c.get("First Name", "")
                 flat["obligor_last_name"] = c.get("Last Name", "")
-            elif table_key == "state2_cert_dissolution":
+            elif table_key == "state_b_cert_dissolution":
                 flat["party_a_name"] = c.get("Contact Name", "")
                 flat["party_a_first_name"] = c.get("First Name", "")
                 flat["party_a_last_name"] = c.get("Last Name", "")
                 flat["party_a_dob"] = c.get("Date of Birth", "")
                 flat["party_a_birthplace"] = c.get("Place of Birth", "")
-            elif table_key == "state2_cert_adoption":
+            elif table_key == "state_b_cert_adoption":
                 flat["adoptee_name"] = c.get("Contact Name", "")
                 flat["adoptee_first_name"] = c.get("First Name", "")
                 flat["adoptee_last_name"] = c.get("Last Name", "")
                 flat["adoptee_dob"] = c.get("Date of Birth", "")
-            elif table_key == "state2_cert_service":
+            elif table_key == "state_b_cert_service":
                 flat["sender_name"] = c.get("Contact Name", "")
                 flat["sender_address"] = c.get("Street Address", "")
                 flat["sender_city"] = c.get("City", "")
@@ -462,17 +462,17 @@ class AirtableService:
 
         if resp_data:
             r = resp_data
-            if table_key in ("state2_joint_dissolution", "state2_invalidity", "state2_nonparent_visitation"):
+            if table_key in ("state_b_joint_dissolution", "state_b_invalidity", "state_b_nonparent_visitation"):
                 flat["respondent_name"] = r.get("Contact Name", "")
                 flat["respondent_first_name"] = r.get("First Name", "")
                 flat["respondent_last_name"] = r.get("Last Name", "")
                 flat["respondent_email"] = r.get("Email", "")
                 flat["respondent_phone"] = r.get("Phone Number", "")
-            elif table_key == "state2_child_support":
+            elif table_key == "state_b_child_support":
                 flat["obligee_name"] = r.get("Contact Name", "")
                 flat["obligee_first_name"] = r.get("First Name", "")
                 flat["obligee_last_name"] = r.get("Last Name", "")
-            elif table_key == "state2_cert_dissolution":
+            elif table_key == "state_b_cert_dissolution":
                 flat["party_b_name"] = r.get("Contact Name", "")
                 flat["party_b_first_name"] = r.get("First Name", "")
                 flat["party_b_last_name"] = r.get("Last Name", "")
@@ -534,7 +534,7 @@ class AirtableService:
     # ============================================================
 
     def _set_party_names(self, table_key, case_data, contact_data, resp_data):
-        """Set Petitioner/Respondent names in case_data for State 1 script."""
+        """Set Petitioner/Respondent names in case_data for State A script."""
         if table_key in ("property", "doc_exchange", "income_expenses"):
             case_data["Petitioner Name"] = contact_data.get("Contact Name", case_data.get("Client Name", ""))
         elif table_key == "parenting":
@@ -545,7 +545,7 @@ class AirtableService:
             case_data["Respondent Name"] = resp_data.get("Contact Name", "")
 
     def _clean_fields(self, fields):
-        """Remove non-writable fields (attachments, link arrays) for the State 1 script."""
+        """Remove non-writable fields (attachments, link arrays) for the State A script."""
         clean = {}
         for key, val in fields.items():
             # Skip attachment objects

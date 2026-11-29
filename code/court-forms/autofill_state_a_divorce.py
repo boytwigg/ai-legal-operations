@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-State 1 Divorce Packet Auto-Fill System
-Fills official State 1 court PDFs from Airtable record data.
+State A Divorce Packet Auto-Fill System
+Fills official State A court PDFs from Airtable record data.
 Supports: Property Statement, Parenting Plan A&B, Dissolution Judgment,
           Certificate of Dissolution, Affidavit, Income Withholding,
           Doc Exchange, and 5 Addendum forms.
@@ -89,8 +89,8 @@ FIELD_MAPS = {
         "Respondent is on active duty in the armed services of the United States but has waived his or": "__cb:Respondent Active Military Waived",
         "The court has personal jurisdiction over Respondent": "__cb:Court Has Personal Jurisdiction",
         "The court does not have personal jurisdiction over Respondent": "__cb:Court No Personal Jurisdiction",
-        "Petitioner has been a resident of the State of State 1 for at least ninety 90 days immediately": "__cb:Petitioner State 1 Resident 90 Days",
-        "Respondent has been a resident of the State of State 1 for at least ninety 90 days": "__cb:Respondent State 1 Resident 90 Days",
+        "Petitioner has been a resident of the State of State A for at least ninety 90 days immediately": "__cb:Petitioner State A Resident 90 Days",
+        "Respondent has been a resident of the State of State A for at least ninety 90 days": "__cb:Respondent State A Resident 90 Days",
         "The parties were married on": "Marriage Date",
         "in": "Marriage Location",
         "The parties separated on or about": "Separation Date",
@@ -222,7 +222,7 @@ FIELD_MAPS = {
         "by phone": "Issuing Agency Phone", "by fax": "Issuing Agency Fax",
         "by email or website": "Issuing Agency Email",
         "Text24": "__str:Withholding Limit Percent",
-        # State 1 Addendum page 5
+        # State A Addendum page 5
         "undefined_12": "__case.Case Number",
         "J I IVD or MACSS Number": "CSE Agency Case ID",
         "Division Number": "__case.Division",
@@ -240,7 +240,7 @@ FIELD_MAPS = {
         "4": "Child 5 Name", "5": "Child 6 Name",
         "Mother is the petitionerplaintiff Father is the respondentdefendant": "__cb:Designation of Parties=Mother petitioner/Father respondent",
         "Father is the petitionerplaintiff Mother is the respondentdefendant": "__cb:Designation of Parties=Father petitioner/Mother respondent",
-        "The State of State 1 is the plaintiff Mother and Father are the defendants": "__cb:Designation of Parties=State plaintiff/Both defendants",
+        "The State of State A is the plaintiff Mother and Father are the defendants": "__cb:Designation of Parties=State plaintiff/Both defendants",
         "Mother and Father  Joint Legal Custody": "__cb:Legal Custody=Joint Legal Custody",
         "Mother  Sole Legal Custody to Mother": "__cb:Legal Custody=Sole Legal Custody to Mother",
         "Father  Sole Legal Custody to Father": "__cb:Legal Custody=Sole Legal Custody to Father",
@@ -709,7 +709,7 @@ def generate_for_table(table_key, record, case_data, contact_data, resp_data=Non
     return results
 
 def main():
-    parser = argparse.ArgumentParser(description="State 1 Divorce Packet Auto-Fill")
+    parser = argparse.ArgumentParser(description="State A Divorce Packet Auto-Fill")
     parser.add_argument("--data", required=True, help="Path to JSON data file")
     parser.add_argument("--table", required=True, help="Table key (property, parenting, dissolution, income_wh, doc_exchange)")
     parser.add_argument("--output", default=".", help="Output directory")

@@ -9,17 +9,17 @@ flowchart TD
     A[Write requirements in the client's words] --> B[Hard filters:<br/>legal-industry fit, trust-account rules,<br/>data export, integration path to Airtable]
     B --> C[Shortlist 4 to 6]
     C --> D[Score: monthly cost at real volume,<br/>setup effort, integration depth,<br/>lock-in risk, solo-friendliness]
-    D --> E{Can she start small<br/>and upgrade later?}
+    D --> E{Can the attorney start small<br/>and upgrade later?}
     E -- Yes --> F[Recommend phased path]
     E -- No --> G[Recommend one pick + fallback]
     F & G --> H[List what to confirm<br/>in a free trial before paying]
 ```
 
 **Checks I always run:**
-- Does she already pay for something that does this? (Reuse before buying.)
-- Can she get her data out if she leaves?
+- Does the attorney already pay for something that does this? (Reuse before buying.)
+- Can the attorney get the data out if the practice leaves the tool?
 - Does the integration actually return what we need, or only claim to? (See RCA-2.)
-- What does it cost at her real volume, not the advertised entry price?
+- What does it cost at the practice's real volume, not the advertised entry price?
 
 ---
 
@@ -51,7 +51,7 @@ Sample: [`samples/ai-receptionist-analysis.pdf`](../samples/ai-receptionist-anal
 | All-in-one practice platforms (3 evaluated) | Duplicate Airtable; higher cost; trust features gated to upper tiers |
 | Accounting-first legal platform | Best if replacing general accounting too |
 
-**Recommendation:** start with the free built-in billing for two or three months, then move to the billing-focused tool when trust accounting or Airtable sync becomes the bottleneck. Let her feel the gap before paying to close it.
+**Recommendation:** start with the free built-in billing for two or three months, then move to the billing-focused tool when trust accounting or Airtable sync becomes the bottleneck. Let the attorney feel the gap before paying to close it.
 
 ---
 
@@ -79,7 +79,7 @@ Evaluated Airtable-native portal builders, standalone portals, and a legal-speci
 
 ## Estate-planning document software
 
-**Need:** state-specific estate documents for State 1 and State 2, client questionnaires, branding.
+**Need:** state-specific estate documents for State A and State B, client questionnaires, branding.
 
 | Published plan | Monthly | Signup | First year |
 |---|---:|---:|---:|

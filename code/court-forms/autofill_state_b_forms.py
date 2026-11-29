@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-State 2 Family Law Court Forms Auto-Fill Script
-Handles all 7 fillable State 2 forms using PyMuPDF
+State B Family Law Court Forms Auto-Fill Script
+Handles all 7 fillable State B forms using PyMuPDF
 """
 
 import fitz  # PyMuPDF
@@ -20,55 +20,55 @@ FORMS = {
     "joint_dissolution": {
         "pdf": "Joint Simplified Dissolution of Marriage.pdf",
         "table_id": "tbl_REDACTED_09",
-        "table_name": "State 2 Joint Simplified Dissolution",
-        "output_suffix": "state2_joint_dissolution",
+        "table_name": "State B Joint Simplified Dissolution",
+        "output_suffix": "state_b_joint_dissolution",
         "client_filled": True,
     },
     "child_support": {
         "pdf": "Child Support Data Sheet.pdf",
         "table_id": "tbl_REDACTED_10",
-        "table_name": "State 2 Child Support Data Sheet",
-        "output_suffix": "state2_child_support",
+        "table_name": "State B Child Support Data Sheet",
+        "output_suffix": "state_b_child_support",
         "client_filled": True,
     },
     "cert_dissolution": {
         "pdf": "Certificate of Dissolution of Marriage.pdf",
         "table_id": "tbl_REDACTED_11",
-        "table_name": "State 2 Certificate of Dissolution",
-        "output_suffix": "state2_cert_dissolution",
+        "table_name": "State B Certificate of Dissolution",
+        "output_suffix": "state_b_cert_dissolution",
         "client_filled": False,
     },
     "cert_adoption": {
         "pdf": "Certificate of Adoption.pdf",
         "table_id": "tbl_REDACTED_12",
-        "table_name": "State 2 Certificate of Adoption",
-        "output_suffix": "state2_cert_adoption",
+        "table_name": "State B Certificate of Adoption",
+        "output_suffix": "state_b_cert_adoption",
         "client_filled": False,
     },
     "cert_service": {
         "pdf": "Family Certificate of Service.pdf",
         "table_id": "tbl_REDACTED_13",
-        "table_name": "State 2 Family Certificate of Service",
-        "output_suffix": "state2_cert_service",
+        "table_name": "State B Family Certificate of Service",
+        "output_suffix": "state_b_cert_service",
         "client_filled": False,
     },
     "invalidity": {
         "pdf": "Petition for Declaration of Invalidity of Marriage.pdf",
         "table_id": "tbl_REDACTED_14",
-        "table_name": "State 2 Petition for Invalidity",
-        "output_suffix": "state2_invalidity",
+        "table_name": "State B Petition for Invalidity",
+        "output_suffix": "state_b_invalidity",
         "client_filled": True,
     },
     "nonparent_visitation": {
         "pdf": "Petition for Non-Parent Visitation.pdf",
         "table_id": "tbl_REDACTED_15",
-        "table_name": "State 2 Petition for Non-Parent Visitation",
-        "output_suffix": "state2_nonparent_visitation",
+        "table_name": "State B Petition for Non-Parent Visitation",
+        "output_suffix": "state_b_nonparent_visitation",
         "client_filled": True,
     },
 }
 
-PDF_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "state2")
+PDF_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "state_b")
 OUTPUT_DIR = os.environ.get("OUTPUT_DIR", "/tmp/generated")
 
 # ============================================================
@@ -116,10 +116,10 @@ def get_field_mappings(form_type, data):
         m["Petitioners resides at the address of"] = g("Petitioner Address")
         m["undefined"] = g("Petitioner City")
         m["State of"] = g("Petitioner State")
-        if gb("Petitioner State 2 Resident"):
-            m["Check Box6"] = True  # State 2 resident
+        if gb("Petitioner State B Resident"):
+            m["Check Box6"] = True  # State B resident
         else:
-            m["Check Box7"] = True  # Not State 2 resident
+            m["Check Box7"] = True  # Not State B resident
         
         # Respondent info
         m["The Respondent is presently"] = g("Respondent Age")
@@ -127,7 +127,7 @@ def get_field_mappings(form_type, data):
         m["resides at the address of"] = g("Respondent Address")
         m["undefined_2"] = g("Respondent City")
         m["State of_2"] = g("Respondent State")
-        if gb("Respondent State 2 Resident"):
+        if gb("Respondent State B Resident"):
             m["Check Box8"] = True
         else:
             m["Check Box9"] = True
@@ -383,7 +383,7 @@ def get_field_mappings(form_type, data):
         m["SSN_A"] = g("party_a_ssn", "")
         m["Residence_A"] = g("party_a_residence", g("party_a_address", ""))
         m["County_A"] = g("party_a_county", "")
-        m["State_A"] = g("party_a_state", "State 2")
+        m["State_A"] = g("party_a_state", "State B")
         m["Birthplace_A"] = g("party_a_birthplace", "")
         m["DOB_A"] = g("party_a_dob", "")
         m["AgeNow_A"] = g("party_a_age", "")
@@ -394,7 +394,7 @@ def get_field_mappings(form_type, data):
         m["SSN_B"] = g("party_b_ssn", "")
         m["Residence_B"] = g("party_b_residence", g("party_b_address", ""))
         m["County_B"] = g("party_b_county", "")
-        m["State_B"] = g("party_b_state", "State 2")
+        m["State_B"] = g("party_b_state", "State B")
         m["Birthplace_B"] = g("party_b_birthplace", "")
         m["DOB_B"] = g("party_b_dob", "")
         m["AgeNow_B"] = g("party_b_age", "")
@@ -533,19 +533,19 @@ def get_field_mappings(form_type, data):
     elif form_type == "invalidity":
         m = {}
         m["JUDICIAL CIRCUIT"] = g("Judicial Circuit")
-        m["COUNTY STATE2"] = g("County")
+        m["COUNTY STATE_B"] = g("County")
         m["Petitioner"] = pet_name
         m["Respondent"] = resp_name
         
         m["your name ask the court to declare my marriage to the Respondent"] = pet_name
         m["spouses name invalid The following is true"] = resp_name
-        m["county State 2"] = g("Residence County")
+        m["county State B"] = g("Residence County")
         m["city"] = g("Marriage City")
-        m["county State 2 on"] = g("Marriage County")
+        m["county State B on"] = g("Marriage County")
         m["date of marriage The marriage was registered with the Clerk of"] = g("Marriage Date", "")
         m["county in"] = g("Marriage Registration County")
         m["city_2"] = g("Cohabitation City")
-        m["county State 2 and we lived together until about"] = g("Cohabitation County")
+        m["county State B and we lived together until about"] = g("Cohabitation County")
         m["date of separation"] = g("Separation Date")
         
         # Former name
@@ -705,7 +705,7 @@ def fill_pdf(pdf_path, output_path, field_values):
 
 def main():
     if len(sys.argv) < 3:
-        print("Usage: python autofill_state2_forms.py <form_type> <data_json_path> [output_dir]")
+        print("Usage: python autofill_state_b_forms.py <form_type> <data_json_path> [output_dir]")
         print(f"Form types: {', '.join(FORMS.keys())}")
         sys.exit(1)
     

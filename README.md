@@ -2,13 +2,13 @@
 
 ## The short version
 
-A solo attorney was running her practice out of a legacy case-management platform, a phone system, a booking page, and her inbox. Nothing talked to anything else. Every new client meant retyping the same facts into four places, and every court packet meant filling dozens of PDF fields by hand.
+A solo attorney was running a practice out of a legacy case-management platform, a phone system, a booking page, and an email inbox. Nothing talked to anything else. Every new client meant retyping the same facts into four places, and every court packet meant filling dozens of PDF fields by hand.
 
 Over eight months I:
 
-1. **Audited** her workflows and turned them into a prioritized plan.
+1. **Audited** the attorney's workflows and turned them into a prioritized plan.
 2. **Designed** a two-base Airtable system of record (46 tables, about 1,850 fields) covering leads, consultations, cases, deadlines, trust accounting, exhibits, and 13 court-form tables.
-3. **Migrated** her legacy data (844 contacts, 31 matters, billing history, and 1,064 documents) into Airtable and Google Drive, with a file-level reconciliation.
+3. **Migrated** the practice's legacy data (844 contacts, 31 matters, billing history, and 1,064 documents) into Airtable and Google Drive, with a file-level reconciliation.
 4. **Automated** the client lifecycle end to end: paid booking, conflict check, retention, case creation, client portal, personalized welcome video, court-form PDF generation, deadline reminders, and closing.
 5. **Audited and hardened** the automations with staff-style tests, adversarial callback tests, and duplicate-prevention checks, then wrote client-shareable audit reports.
 6. **Designed the replacement of Zapier with an AI operations agent** after the automation layer kept breaking on bad input data, including a full spec, a zap-by-zap migration map, and a one-workflow-at-a-time cutover plan.
@@ -46,7 +46,7 @@ This is a portfolio of how I think and work, with the client's details removed. 
 |---|---|---|
 | New client setup | Manual entry into 4 systems | One stage change in Airtable creates the case, portal, Drive folder, and welcome video |
 | Conflict checks | From memory | Automatic name match at booking, flagged to the attorney the same day |
-| Court packets | Hand-filled PDFs | 20 State 1 and State 2 templates, about 4,800 fillable fields, filled from client intake data with 101 crossover fields reused across forms |
+| Court packets | Hand-filled PDFs | 20 State A and State B templates, about 4,800 fillable fields, filled from client intake data with 101 crossover fields reused across forms |
 | Deadlines | Calendar and memory | Generated from court-rule templates when a case date is set; reminders on 30/14/7/1-day schedules |
 | Documents | Locked in a retiring platform | 1,064 files exported, reconciled, and filed under one central Drive archive linked from each case |
 | Reliability | Automations failed silently on blank data | Validation gates, duplicate guards, audit reports, and a design for an agent that checks data before acting |
@@ -58,7 +58,7 @@ This is a portfolio of how I think and work, with the client's details removed. 
 ├── docs/                  Narrative, architecture, workflows, decision trees, audits
 ├── agent-spec/            Sanitized operations-agent build specification
 ├── code/
-│   ├── court-forms/       Python service that fills State 1 and State 2 court PDFs from Airtable
+│   ├── court-forms/       Python service that fills State A and State B court PDFs from Airtable
 │   ├── audit-scripts/     TypeScript scripts used for controlled lifecycle audits
 │   └── practice-dashboard/ React dashboard reading live Airtable data
 └── samples/               Redacted client-facing deliverables (PDF)

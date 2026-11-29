@@ -1,6 +1,6 @@
 # Court-Form PDF Service
 
-Fills 20 State 1 and State 2 family-court PDF forms from Airtable records. It ran as a small Flask service on Render, triggered by one Zap per form table; the AI-agent redesign runs the same modules directly.
+Fills 20 State A and State B family-court PDF forms from Airtable records. It ran as a small Flask service on Render, triggered by one Zap per form table; the AI-agent redesign runs the same modules directly.
 
 ## Flow
 
@@ -12,8 +12,8 @@ POST /generate  {secret, table_key, record_id}
        resolve linked case, petitioner, respondent, children
        fetch client intake records for the same case
        apply crossover fields (only where the court form is empty)
-  → State 1: autofill_state1_divorce.generate_for_table(...)
-    State 2: autofill_state2_forms.fill_pdf(...)
+  → State A: autofill_state_a_divorce.generate_for_table(...)
+    State B: autofill_state_b_forms.fill_pdf(...)
   → serve PDFs from short-lived storage, attach to the Airtable record
   → set status, email the PDFs to the attorney
 ```
@@ -23,10 +23,10 @@ POST /generate  {secret, table_key, record_id}
 | File | Purpose |
 |---|---|
 | `app.py` | Flask endpoints (`/health`, `/generate`, `/files/<id>`), secret check, temp file store with expiry, email delivery |
-| `airtable_service.py` | `FORM_TABLES` registry, Airtable fetch and patch, linked-record resolution, State 1 and State 2 crossover logic, date, age, and name helpers |
-| `autofill_state1_divorce.py` | State 1 field maps (PDF field name → Airtable field), checkbox and multi-form handling, property-statement special cases |
-| `autofill_state2_forms.py` | State 2 form registry and field mappings, including repeating child rows |
-| `state2_crossover_map.json`, `maps/crossover_map.json` | Which intake fields flow into which court-form fields |
+| `airtable_service.py` | `FORM_TABLES` registry, Airtable fetch and patch, linked-record resolution, State A and State B crossover logic, date, age, and name helpers |
+| `autofill_state_a_divorce.py` | State A field maps (PDF field name → Airtable field), checkbox and multi-form handling, property-statement special cases |
+| `autofill_state_b_forms.py` | State B form registry and field mappings, including repeating child rows |
+| `state_b_crossover_map.json`, `maps/crossover_map.json` | Which intake fields flow into which court-form fields |
 | `maps/form_tables_index.json` | Field inventory per intake table |
 | `Dockerfile`, `render.yaml`, `requirements.txt`, `.env.example` | Deployment |
 
@@ -40,7 +40,7 @@ POST /generate  {secret, table_key, record_id}
 
 ## Not included
 
-- Blank PDF templates. They are public court forms; download current versions from the State 1 and State 2 court websites and place them in `templates/state1/` and `templates/state2/`. Field names must match the maps.
+- Blank PDF templates. They are public court forms; download current versions from the State A and State B court websites and place them in `templates/state_a/` and `templates/state_b/`. Field names must match the maps.
 - Any filled forms or client data.
 
-Some State 1 map keys contain county names because they are the literal field names inside the public court PDFs.
+Some State A map keys contain county names because they are the literal field names inside the public court PDFs.

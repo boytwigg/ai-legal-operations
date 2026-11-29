@@ -103,8 +103,8 @@ erDiagram
 | Trust accounting | Trust Accounts, Trust Transactions, Monthly Reconciliations, Supervisory Plan, Unclaimed Funds | Built to support three-way reconciliation requirements for client trust accounts |
 | Litigation | Exhibits, Court Events | Exhibits link to source documents and sponsoring witnesses |
 | Billing | Time Entries, Invoices, Invoice Line Items | Structure in place; automation deferred to the attorney's decision |
-| Client intake forms (8) | General, Domestic, State 1 Dissolution, Child Support, Probate, Adult Adoption, Adult and Minor Guardianship | Filled by the client through Airtable forms, prefilled with case links |
-| Court forms (13) | 6 State 1, 7 State 2 | Attorney-prepared, filled partly from intake data, rendered to PDF |
+| Client intake forms (8) | General, Domestic, State A Dissolution, Child Support, Probate, Adult Adoption, Adult and Minor Guardianship | Filled by the client through Airtable forms, prefilled with case links |
+| Court forms (13) | 6 State A, 7 State B | Attorney-prepared, filled partly from intake data, rendered to PDF |
 
 ### Field design conventions
 

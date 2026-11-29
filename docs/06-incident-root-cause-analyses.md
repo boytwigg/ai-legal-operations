@@ -45,7 +45,7 @@ Five real failures, written up the way I write them for clients: what happened, 
 2. The case-number regex didn't match the firm's actual formats, and the formatter object was passed instead of the extracted value.
 3. The create step was reachable even when both lookups failed. "Halted" lookups did not stop it.
 
-**Fix:** disabled the Zap. Wrote a rebuild spec: narrow Gmail label or query, valid case-number patterns, explicit no-match routing, both lookups required to succeed before create, dedupe by Gmail message ID, all fields mapped. Rebuild is on hold until the attorney confirms she still needs this.
+**Fix:** disabled the Zap. Wrote a rebuild spec: narrow Gmail label or query, valid case-number patterns, explicit no-match routing, both lookups required to succeed before create, dedupe by Gmail message ID, all fields mapped. Rebuild is on hold until the attorney confirms this is still needed.
 
 **Rule:** never rely on an upstream step halting to protect a downstream create. Put an explicit filter in front of every write.
 
@@ -53,7 +53,7 @@ Five real failures, written up the way I write them for clients: what happened, 
 
 ## RCA-4. Attorney received contradictory "create the client manually" emails
 
-**Symptom:** after a new case, the attorney got an email telling her to create the client by hand in a portal tool she no longer used, while the automated portal was also being created.
+**Symptom:** after a new case, the attorney got an email asking for the client to be created by hand in a portal tool no longer in use, while the automated portal was also being created.
 
 **Evidence:** Zapier history showed a run one minute after the email, which looked like the cause. Inspection showed that Zap only read the already-sent email (it was the broad Gmail Zap from RCA-3). The real sender was a native Airtable automation triggered by Case Stage = Intake, whose only action was that email.
 

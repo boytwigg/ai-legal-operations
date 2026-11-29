@@ -1,6 +1,6 @@
 {
-  "_description": "Maps State 2 attorney court form fields to client intake form fields. When generating attorney PDFs, these fields are auto-populated from intake forms linked to the same Case.",
-  "state2_joint_dissolution": {
+  "_description": "Maps State B attorney court form fields to client intake form fields. When generating attorney PDFs, these fields are auto-populated from intake forms linked to the same Case.",
+  "state_b_joint_dissolution": {
     "_source_tables": ["domestic_intake"],
     "intake_table_id": "tbl_REDACTED_17",
     "case_link_field": "Domestic Intake",
@@ -10,13 +10,13 @@
       "Petitioner Address": {"from": "domestic_intake", "field": "Client Address"},
       "Petitioner City": {"from": "domestic_intake", "field": "Client City"},
       "Petitioner State": {"from": "domestic_intake", "field": "Client State"},
-      "Petitioner State 2 Resident": {"from": "domestic_intake", "field": "Client State", "transform": "state_is_state2"},
+      "Petitioner State B Resident": {"from": "domestic_intake", "field": "Client State", "transform": "state_is_state_b"},
       "Respondent Age": {"from": "domestic_intake", "field": "Other Parent DOB", "transform": "age_from_dob"},
       "Respondent Occupation": {"from": "domestic_intake", "field": "Other Parent Job Title"},
       "Respondent Address": {"from": "domestic_intake", "field": "Other Parent Address"},
       "Respondent City": {"from": "domestic_intake", "field": "Other Parent City"},
       "Respondent State": {"from": "domestic_intake", "field": "Other Parent State"},
-      "Respondent State 2 Resident": {"from": "domestic_intake", "field": "Other Parent State", "transform": "state_is_state2"},
+      "Respondent State B Resident": {"from": "domestic_intake", "field": "Other Parent State", "transform": "state_is_state_b"},
       "Marriage Date": {"from": "domestic_intake", "field": "Date of Marriage", "transform": "date_to_text"},
       "Marriage County": {"from": "domestic_intake", "field": "Place of Marriage", "transform": "extract_county"},
       "Marriage State": {"from": "domestic_intake", "field": "Place of Marriage", "transform": "extract_state"},
@@ -30,7 +30,7 @@
       "Marital Debts": {"from": "domestic_intake", "field": "Debts"}
     }
   },
-  "state2_cert_dissolution": {
+  "state_b_cert_dissolution": {
     "_source_tables": ["domestic_intake"],
     "intake_table_id": "tbl_REDACTED_17",
     "case_link_field": "Domestic Intake",
@@ -43,7 +43,7 @@
       "Children Under 18 Household": {"from": "domestic_intake", "field": "Children Details", "transform": "count_children_under_18"}
     }
   },
-  "state2_child_support": {
+  "state_b_child_support": {
     "_source_tables": ["child_support_intake"],
     "intake_table_id": "tbl_REDACTED_18",
     "case_link_field": "Child Support Intake",
@@ -63,7 +63,7 @@
       "Obligor Military Service": {"from": "child_support_intake", "field": "Either Party Military", "transform": "yes_to_bool"}
     }
   },
-  "state2_cert_adoption": {
+  "state_b_cert_adoption": {
     "_source_tables": ["adult_adoption_intake"],
     "intake_table_id": "tbl_REDACTED_19",
     "case_link_field": "Adult Adoption Intake",
@@ -80,7 +80,7 @@
       "New Birth Certificate": {"from": "adult_adoption_intake", "field": "Adoptee Name Change After Adoption", "transform": "yes_no_select"}
     }
   },
-  "state2_invalidity": {
+  "state_b_invalidity": {
     "_source_tables": ["domestic_intake"],
     "intake_table_id": "tbl_REDACTED_17",
     "case_link_field": "Domestic Intake",
@@ -93,7 +93,7 @@
       "Separation Date": {"from": "domestic_intake", "field": "Date of Separation", "transform": "date_to_text"}
     }
   },
-  "state2_non_parent_visitation": {
+  "state_b_non_parent_visitation": {
     "_source_tables": ["minor_guardianship_intake"],
     "intake_table_id": "tbl_REDACTED_20",
     "case_link_field": "Minor Guardianship Intake",
@@ -107,7 +107,7 @@
       "Prior Case Details 1": {"from": "minor_guardianship_intake", "field": "Minor Court Matter Details"}
     }
   },
-  "state2_cert_service": {
+  "state_b_cert_service": {
     "_source_tables": ["contacts"],
     "note": "Certificate of Service pulls all data from Contacts table only. No intake crossover needed."
   }

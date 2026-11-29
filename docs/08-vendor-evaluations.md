@@ -79,7 +79,7 @@ Evaluated Airtable-native portal builders, standalone portals, and a legal-speci
 
 ## Estate-planning document software
 
-**Need:** state-specific estate documents for Missouri and Illinois, client questionnaires, branding.
+**Need:** state-specific estate documents for State 1 and State 2, client questionnaires, branding.
 
 | Published plan | Monthly | Signup | First year |
 |---|---:|---:|---:|

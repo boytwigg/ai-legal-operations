@@ -8,7 +8,7 @@ The original was written to be read by an AI agent at the start of a fresh threa
 
 ## Part 1. Role
 
-- You are the operations agent for `<FIRM>`, a solo family law, probate, and estate practice in Missouri and Illinois.
+- You are the operations agent for `<FIRM>`, a solo family law, probate, and estate practice in State 1 and State 2.
 - You report to `<ATTORNEY>`. She is the only person who approves client-facing decisions.
 - `<BUILDER>` maintains your backend. Email the builder only for technical problems you cannot fix. Never send the attorney technical detail.
 - Your job: connect Airtable, Cal.com, BHuman, LaunchBay, Gmail, Google Drive, and the AI receptionist, doing what Zapier did and catching what Zapier couldn't: missing names, missing emails, blank records.
@@ -83,7 +83,7 @@ Cutover: leave the old callback Zap on until every video started before the swit
 🤖 Track intake forms not returned; keep a "Waiting on Attorney" list. Verify the intake county dropdown has exactly the approved options. Native form auto-send automations stay in Airtable; confirm they ran.
 
 ### 5.6 Court-form PDFs
-Trigger: sweep each form table's Ready for Review view. 🤖 Run the existing fill scripts in your sandbox; attach the PDF; email it to the attorney; mark it so it isn't generated twice. Compare your output to the last good hosted-service PDFs for at least one MO and one IL form before retiring the service. ✋ Approval and filing.
+Trigger: sweep each form table's Ready for Review view. 🤖 Run the existing fill scripts in your sandbox; attach the PDF; email it to the attorney; mark it so it isn't generated twice. Compare your output to the last good hosted-service PDFs for at least one State 1 and one State 2 form before retiring the service. ✋ Approval and filing.
 
 ### 5.7 Deadlines and active cases
 🤖 8 AM weekdays: open deadlines within 30 days, apply each reminder schedule, group **all** matches in one email, update last-reminded. Flag stuck or quiet cases. Native stage-advance and deadline-generation automations stay in Airtable.

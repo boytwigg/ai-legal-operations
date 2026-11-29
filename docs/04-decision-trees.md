@@ -101,13 +101,13 @@ flowchart LR
     subgraph Rhythm
         D[Weekday 8 AM: deadlines,<br/>summary]
         F[Friday: weekly summary]
-        MO[Monthly: audit]
+        State 1[Monthly: audit]
     end
     W --> P[Same idempotent handler]
     S --> P
     D --> R[Reports]
     F --> R
-    MO --> R
+    State 1 --> R
 ```
 
 **The sweep is the guarantee; webhooks only make it faster.** Webhooks get lost, expire, or arrive twice. A sweep that asks "which retained clients have no case?" catches all of those cases, and the idempotency tree makes double-processing harmless. Sweep views used:

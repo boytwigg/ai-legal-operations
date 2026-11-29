@@ -1,13 +1,4 @@
-# Law Practice Operations: From Scattered Tools to an Autonomous Operations Agent
-
-**Builder:** Alex Malebranche, BoyTwigg AI · [boytwigg.ai](https://www.boytwigg.ai) · me@boytwigg.ai
-**Engagement:** Solo family-law, probate, and estate practice serving Missouri and Illinois
-**Timeline:** March to October 2026
-**Stack:** Airtable · Cal.com · Stripe · Zapier · BHuman · LaunchBay · Gmail · Google Drive · Phonely · Reoon · Python (PyMuPDF, Flask) · TypeScript · Tasklet AI agents
-
-> All client, customer, and matter information has been removed. Names, record IDs, base IDs, webhook URLs, phone numbers, email addresses, and pricing tied to the client's accounts are redacted or replaced with placeholders. Code is published as a reference implementation with identifiers swapped for `REDACTED` placeholders.
-
----
+# AI Legal Operations for a Solo Law Practice
 
 ## The short version
 
@@ -55,7 +46,7 @@ This is a portfolio of how I think and work, with the client's details removed. 
 |---|---|---|
 | New client setup | Manual entry into 4 systems | One stage change in Airtable creates the case, portal, Drive folder, and welcome video |
 | Conflict checks | From memory | Automatic name match at booking, flagged to the attorney the same day |
-| Court packets | Hand-filled PDFs | 20 MO and IL templates, about 4,800 fillable fields, filled from client intake data with 101 crossover fields reused across forms |
+| Court packets | Hand-filled PDFs | 20 State 1 and State 2 templates, about 4,800 fillable fields, filled from client intake data with 101 crossover fields reused across forms |
 | Deadlines | Calendar and memory | Generated from court-rule templates when a case date is set; reminders on 30/14/7/1-day schedules |
 | Documents | Locked in a retiring platform | 1,064 files exported, reconciled, and filed under one central Drive archive linked from each case |
 | Reliability | Automations failed silently on blank data | Validation gates, duplicate guards, audit reports, and a design for an agent that checks data before acting |
@@ -67,7 +58,7 @@ This is a portfolio of how I think and work, with the client's details removed. 
 ├── docs/                  Narrative, architecture, workflows, decision trees, audits
 ├── agent-spec/            Sanitized operations-agent build specification
 ├── code/
-│   ├── court-forms/       Python service that fills MO and IL court PDFs from Airtable
+│   ├── court-forms/       Python service that fills State 1 and State 2 court PDFs from Airtable
 │   ├── audit-scripts/     TypeScript scripts used for controlled lifecycle audits
 │   └── practice-dashboard/ React dashboard reading live Airtable data
 └── samples/               Redacted client-facing deliverables (PDF)
@@ -81,4 +72,4 @@ This is a portfolio of how I think and work, with the client's details removed. 
 
 ---
 
-<sub>© 2026 BoyTwigg AI LLC. Shared for portfolio purposes. Client-identifying information has been removed.</sub>
+<sub>© 2026 BoyTwigg AI LLC. Shared for portfolio purposes. Client names, record IDs, credentials, contact details and account pricing are removed or replaced with placeholders.</sub>

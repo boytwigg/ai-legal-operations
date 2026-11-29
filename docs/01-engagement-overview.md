@@ -2,7 +2,7 @@
 
 ## The client
 
-A solo attorney practicing family law, probate, guardianship, and estate administration across several Missouri and Illinois counties. One attorney, no full-time staff, a growing caseload.
+A solo attorney practicing family law, probate, guardianship, and estate administration across several State 1 and State 2 counties. One attorney, no full-time staff, a growing caseload.
 
 ## Starting state
 
@@ -37,7 +37,7 @@ gantt
     Airtable architecture (2 bases)       :done, 2026-03, 2M
     Legacy data migration                 :done, 2026-04, 1M
     Lifecycle automations                 :done, 2026-04, 2M
-    Court-form PDF pipeline (MO, IL)      :done, 2026-04, 2M
+    Court-form PDF pipeline (State 1, State 2)      :done, 2026-04, 2M
     section Client experience
     Portal, welcome video, handbook       :done, 2026-06, 2M
     section Hardening
@@ -60,7 +60,7 @@ gantt
 - About 21 workflows across native Airtable automations and Zapier, covering intake, consultation, onboarding, active case, and closing.
 - 8 automations that advance a case's stage when a court date is entered, and generate deadline records from court-rule templates.
 - 30 task templates across case phases and filing types.
-- A Python service that fills 20 Missouri and Illinois court-form PDFs from Airtable records.
+- A Python service that fills 20 State 1 and State 2 court-form PDFs from Airtable records.
 
 ### Phase 4. Client experience
 - LaunchBay client portal created automatically at retention.
@@ -86,8 +86,8 @@ gantt
 | Airtable tables / fields | 46 / about 1,850 |
 | Legacy contacts and matters migrated | 844 / 31 |
 | Documents exported and reconciled | 1,064 |
-| Court-form PDF templates automated | 20 (13 MO, 7 IL) |
-| Crossover fields reused across forms | 101 (36 MO, 65 IL) |
+| Court-form PDF templates automated | 20 (13 State 1, 7 State 2) |
+| Crossover fields reused across forms | 101 (36 State 1, 65 State 2) |
 | Live Zaps at the time of the agent redesign | 23 on, 9 off or draft |
 | Manual steps left between booking and court-ready PDFs | 2, both intentionally human: attorney review and court filing |
 

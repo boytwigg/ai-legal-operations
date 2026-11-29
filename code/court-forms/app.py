@@ -36,15 +36,15 @@ NOTIFICATION_EMAIL = os.environ.get("NOTIFICATION_EMAIL", "")  # Where to send P
 
 # Template directories
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-MO_PDF_DIR = os.path.join(SCRIPT_DIR, "templates", "missouri")
-IL_PDF_DIR = os.path.join(SCRIPT_DIR, "templates", "illinois")
+STATE1_PDF_DIR = os.path.join(SCRIPT_DIR, "templates", "state1")
+STATE2_PDF_DIR = os.path.join(SCRIPT_DIR, "templates", "state2")
 
 # Temporary PDF storage for serving to Airtable
 pdf_store = {}  # file_id -> {"path": str, "expires": float}
 
 # Import auto-fill modules
-from autofill_mo_divorce import generate_for_table as mo_generate_for_table
-from autofill_il_forms import FORMS as IL_FORMS, get_field_mappings as il_get_field_mappings, fill_pdf as il_fill_pdf
+from autofill_state1_divorce import generate_for_table as state1_generate_for_table
+from autofill_state2_forms import FORMS as STATE2_FORMS, get_field_mappings as state2_get_field_mappings, fill_pdf as state2_fill_pdf
 
 
 def cleanup_expired_pdfs():
@@ -72,8 +72,8 @@ cleanup_thread.start()
 def health():
     return jsonify({
         "status": "ok",
-        "mo_templates": len(os.listdir(MO_PDF_DIR)) if os.path.exists(MO_PDF_DIR) else 0,
-        "il_templates": len(os.listdir(IL_PDF_DIR)) if os.path.exists(IL_PDF_DIR) else 0,
+        "state1_templates": len(os.listdir(STATE1_PDF_DIR)) if os.path.exists(STATE1_PDF_DIR) else 0,
+        "state2_templates": len(os.listdir(STATE2_PDF_DIR)) if os.path.exists(STATE2_PDF_DIR) else 0,
     })
 
 
@@ -83,7 +83,7 @@ def generate():
     Main endpoint. Expects JSON:
     {
         "secret": "your-api-secret",
-        "table_key": "property|parenting|dissolution|...|il_joint_dissolution|...",
+        "table_key": "property|parenting|dissolution|...|state2_joint_dissolution|...",
         "record_id": "rec_REDACTED_01"
     }
     """
@@ -150,7 +150,7 @@ def generate():
 
     try:
         airtable = AirtableService(AIRTABLE_API_KEY, BASE_ID)
-        is_illinois = table_key.startswith("il_")
+        is_state2 = table_key.startswith("state2_")
 
         # Step 1-4: Fetch all data (record, case, contacts, crossover)
         form_data = airtable.fetch_complete_form_data(table_key, record_id)
@@ -159,10 +159,10 @@ def generate():
         output_dir = f"/tmp/pdfs/{uuid.uuid4()}"
         os.makedirs(output_dir, exist_ok=True)
 
-        if is_illinois:
-            results = generate_il_forms(table_key, form_data, output_dir)
+        if is_state2:
+            results = generate_state2_forms(table_key, form_data, output_dir)
         else:
-            results = generate_mo_forms(table_key, form_data, output_dir)
+            results = generate_state1_forms(table_key, form_data, output_dir)
 
         # Step 6: Serve PDFs and collect attachment URLs
         attachment_urls = []
@@ -244,13 +244,13 @@ def send_pdf_email(table_key, form_data, pdf_paths):
             "income_wh": "Income Withholding",
             "doc_exchange": "Document Exchange Compliance",
             "income_expenses": "Income & Expenses",
-            "il_joint_dissolution": "IL Joint Simplified Dissolution",
-            "il_child_support": "IL Child Support Data Sheet",
-            "il_cert_dissolution": "IL Certificate of Dissolution",
-            "il_cert_adoption": "IL Certificate of Adoption",
-            "il_cert_service": "IL Certificate of Service",
-            "il_invalidity": "IL Petition for Invalidity",
-            "il_nonparent_visitation": "IL Non-Parent Visitation",
+            "state2_joint_dissolution": "State 2 Joint Simplified Dissolution",
+            "state2_child_support": "State 2 Child Support Data Sheet",
+            "state2_cert_dissolution": "State 2 Certificate of Dissolution",
+            "state2_cert_adoption": "State 2 Certificate of Adoption",
+            "state2_cert_service": "State 2 Certificate of Service",
+            "state2_invalidity": "State 2 Petition for Invalidity",
+            "state2_nonparent_visitation": "State 2 Non-Parent Visitation",
         }
         form_label = form_labels.get(table_key, table_key)
 
@@ -304,37 +304,37 @@ The PDF(s) are attached to this email and have also been uploaded to the Airtabl
 # FORM GENERATION FUNCTIONS
 # ============================================================
 
-def generate_mo_forms(table_key, form_data, output_dir):
-    """Generate Missouri court form PDFs"""
+def generate_state1_forms(table_key, form_data, output_dir):
+    """Generate State 1 court form PDFs"""
     record = form_data.get("record", {})
     case_data = form_data.get("case", {})
     contact_data = form_data.get("contact", {})
     resp_data = form_data.get("respondent", {})
 
-    # Normalize case fields for the MO script
+    # Normalize case fields for the State 1 script
     if "Court Case Number" in case_data:
         case_data["Case Number"] = case_data["Court Case Number"]
     if "Department/Courtroom" in case_data:
         case_data["Division"] = case_data["Department/Courtroom"]
 
-    results = mo_generate_for_table(
+    results = state1_generate_for_table(
         table_key, record, case_data, contact_data, resp_data,
-        output_dir=output_dir, pdf_dir=MO_PDF_DIR
+        output_dir=output_dir, pdf_dir=STATE1_PDF_DIR
     )
     return results
 
 
-def generate_il_forms(table_key, form_data, output_dir):
-    """Generate Illinois court form PDF"""
-    il_form_key = table_key.replace("il_", "")
-    form_config = IL_FORMS.get(il_form_key)
+def generate_state2_forms(table_key, form_data, output_dir):
+    """Generate State 2 court form PDF"""
+    state2_form_key = table_key.replace("state2_", "")
+    form_config = STATE2_FORMS.get(state2_form_key)
 
     if not form_config:
-        return [{"form": il_form_key, "error": f"Unknown IL form type: {il_form_key}"}]
+        return [{"form": state2_form_key, "error": f"Unknown State 2 form type: {state2_form_key}"}]
 
-    pdf_path = os.path.join(IL_PDF_DIR, form_config["pdf"])
+    pdf_path = os.path.join(STATE2_PDF_DIR, form_config["pdf"])
     if not os.path.exists(pdf_path):
-        return [{"form": il_form_key, "error": f"PDF template not found: {form_config['pdf']}"}]
+        return [{"form": state2_form_key, "error": f"PDF template not found: {form_config['pdf']}"}]
 
     flat_data = form_data.get("flat_data", {})
     case_number = flat_data.get("case_number", "unknown")
@@ -343,14 +343,14 @@ def generate_il_forms(table_key, form_data, output_dir):
     output_path = os.path.join(output_dir, output_filename)
 
     # Get field mappings and fill
-    field_values = il_get_field_mappings(il_form_key, flat_data)
+    field_values = state2_get_field_mappings(state2_form_key, flat_data)
     field_values = {k: v for k, v in field_values.items()
                     if v is not None and v != "" and v is not False}
 
-    filled, total = il_fill_pdf(pdf_path, output_path, field_values)
+    filled, total = state2_fill_pdf(pdf_path, output_path, field_values)
 
     return [{
-        "form": il_form_key,
+        "form": state2_form_key,
         "file": output_filename,
         "filled": filled,
         "total": total,

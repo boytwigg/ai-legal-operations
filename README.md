@@ -138,7 +138,7 @@ The bigger win is ownership. Every account is in the attorney's name, and the do
 
 **Built by [Alex Malebranche](https://github.com/boytwigg) at [BoyTwigg AI](https://github.com/boytwigg/BoyTwigg-AI)**
 
-Want something like this for your practice? **[me@boytwigg.ai](mailto:me@boytwigg.ai)** · [boytwigg.ai](https://www.boytwigg.ai)
+Want something like this for your practice? **[Book a call](https://boytwigg.youcanbook.me/)** · [me@boytwigg.ai](mailto:me@boytwigg.ai) · [boytwigg.ai](https://www.boytwigg.ai)
 
 [![Docs check](https://github.com/boytwigg/ai-legal-operations/actions/workflows/docs-check.yml/badge.svg)](https://github.com/boytwigg/ai-legal-operations/actions/workflows/docs-check.yml)
 

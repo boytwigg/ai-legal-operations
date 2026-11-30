@@ -7,8 +7,9 @@ This folder shows how one of those responsibilities becomes a standalone skill. 
 ```
 retained-client-setup/
 ├── SKILL.md                         Trigger, steps, tracking and rules
-└── references/
-    └── idempotency-guards.md        What each step checks before it acts
+├── references/
+│   └── idempotency-guards.md        What each step checks before it acts
+└── evals/                           Scenarios that try to break the rules
 ```
 
 ## Why split the spec into skills
@@ -16,3 +17,4 @@ retained-client-setup/
 - **Each skill can be tested on its own.** A change to closing logic can't break client setup.
 - **The trigger description does the routing.** The agent picks the right skill from the event or the question.
 - **The guard checklist lives next to the logic.** It's the part most likely to prevent a real-world mess, so it gets its own file.
+- **Each skill gets its own evals.** The [scenarios](retained-client-setup/evals/) run on every change and prove one client gets exactly one of everything.

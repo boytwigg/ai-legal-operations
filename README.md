@@ -22,6 +22,7 @@ Built for a solo attorney practicing in two states.
 | How I decide when an agent can act alone | [docs/04-decision-trees.md](docs/04-decision-trees.md) |
 | Root-cause write-ups of real failures | [docs/06-incident-root-cause-analyses.md](docs/06-incident-root-cause-analyses.md) |
 | Client-facing deliverables, written for a busy attorney | [samples/](samples/) |
+| One agent responsibility, written as a standalone skill | [agent-spec/sample-skill/](agent-spec/sample-skill/) |
 
 ## At a glance
 
@@ -117,7 +118,7 @@ The bigger win is ownership. Every account is in the attorney's name, and the do
 ├── README.md
 ├── assets/                 Cover image
 ├── docs/                   Narrative, architecture, workflows, decision trees, audits
-├── agent-spec/             Sanitized operations-agent build specification
+├── agent-spec/             Sanitized operations-agent build specification, plus a sample skill
 ├── code/
 │   ├── court-forms/        Python service that fills State A and State B court PDFs
 │   ├── audit-scripts/      TypeScript scripts for controlled lifecycle audits
@@ -138,6 +139,8 @@ The bigger win is ownership. Every account is in the attorney's name, and the do
 **Built by [Alex Malebranche](https://github.com/boytwigg) at [BoyTwigg AI](https://github.com/boytwigg/BoyTwigg-AI)**
 
 Want something like this for your practice? **[me@boytwigg.ai](mailto:me@boytwigg.ai)** · [boytwigg.ai](https://www.boytwigg.ai)
+
+[![Docs check](https://github.com/boytwigg/ai-legal-operations/actions/workflows/docs-check.yml/badge.svg)](https://github.com/boytwigg/ai-legal-operations/actions/workflows/docs-check.yml)
 
 <sub>© 2026 BoyTwigg AI LLC. Shared for portfolio purposes. Client-identifying information has been removed.</sub>
 
